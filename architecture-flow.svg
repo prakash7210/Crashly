@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="title description">
+  <title id="title">Cashly system architecture and secure data flow</title>
+  <desc id="description">Architecture flowchart showing the React frontend, FastAPI backend, MySQL database, local Financial Intelligence service, five insights, and security controls.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7f8f3"/><stop offset="1" stop-color="#edf3ed"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#194c40"/><stop offset="1" stop-color="#286957"/></linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#173b31" flood-opacity=".10"/></filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L10 6 1 11" fill="none" stroke="#477666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L10 6 1 11" fill="none" stroke="#a2c96f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      text{font-family:Inter,'Segoe UI',Arial,sans-serif;fill:#1b342d}.title{font-size:42px;font-weight:750;letter-spacing:-1px}.subtitle{font-size:18px;fill:#61756d}.section{font-size:14px;font-weight:750;letter-spacing:1.5px;fill:#73867e}.cardTitle{font-size:23px;font-weight:700}.body{font-size:15px;fill:#60746c}.small{font-size:13px;fill:#60746c}.badge{font-size:12px;font-weight:700;letter-spacing:.7px}.step{font-size:13px;font-weight:700;fill:#286957}.white{fill:#fff}.light{fill:#d9e9dc}.feature{font-size:15px;font-weight:650}.featureDesc{font-size:12px;fill:#668076}
+    </style>
+  </defs>
+  <rect width="1600" height="1080" fill="url(#bg)"/>
+  <circle cx="1500" cy="90" r="170" fill="#e0eadb" opacity=".45"/><circle cx="80" cy="960" r="210" fill="#dfece4" opacity=".48"/>
+
+  <text x="80" y="88" class="title">How Cashly works</text>
+  <text x="82" y="122" class="subtitle">A private money workspace with explainable financial insights</text>
+  <rect x="1305" y="62" width="215" height="38" rx="19" fill="#e2ecdf"/><circle cx="1327" cy="81" r="5" fill="#4d8a65"/><text x="1342" y="86" class="badge" fill="#35664d">LOCAL FIRST · YOUR DATA</text>
+
+  <text x="80" y="184" class="section">CORE APP · REQUEST AND RESPONSE FLOW</text>
+  <!-- Main cards -->
+  <g filter="url(#shadow)">
+    <rect x="80" y="214" width="390" height="280" rx="22" fill="#fff"/>
+    <rect x="605" y="214" width="390" height="280" rx="22" fill="url(#green)"/>
+    <rect x="1130" y="214" width="390" height="280" rx="22" fill="#fff"/>
+  </g>
+  <!-- Browser -->
+  <rect x="108" y="242" width="42" height="42" rx="12" fill="#e6f0e9"/><text x="119" y="271" font-size="23" fill="#286957">▣</text>
+  <text x="166" y="260" class="cardTitle">Cashly web app</text><text x="166" y="283" class="small">React · TypeScript · localhost:5173</text>
+  <rect x="108" y="310" width="334" height="1" fill="#e7eee8"/>
+  <text x="108" y="344" class="body">Your finance workspace</text>
+  <text x="108" y="376" class="feature">Overview · Transactions · Budgets · Goals</text>
+  <text x="108" y="412" class="body">Sign in or create an account</text>
+  <rect x="108" y="433" width="334" height="38" rx="10" fill="#eff5ef"/><text x="124" y="457" class="small">Session token stored in browser localStorage</text>
+  <!-- API -->
+  <rect x="633" y="242" width="42" height="42" rx="12" fill="#3d7967"/><text x="644" y="271" font-size="22" fill="#fff">↔</text>
+  <text x="691" y="260" class="cardTitle white">Cashly API</text><text x="691" y="283" class="small light">FastAPI · localhost:8000</text>
+  <rect x="633" y="310" width="334" height="1" fill="#4a786b"/>
+  <text x="633" y="344" class="feature white">Auth · validation · user-scoped logic</text>
+  <text x="633" y="376" class="body light">Income, expenses, budgets, goals</text>
+  <text x="633" y="408" class="body light">REST endpoints · CSV export · insights</text>
+  <rect x="633" y="433" width="334" height="38" rx="10" fill="#326353"/><text x="649" y="457" class="small light">Verifies JWT and applies user_id to queries</text>
+  <!-- database -->
+  <rect x="1158" y="242" width="42" height="42" rx="12" fill="#e6f0e9"/><text x="1169" y="271" font-size="22" fill="#286957">▤</text>
+  <text x="1216" y="260" class="cardTitle">MySQL database</text><text x="1216" y="283" class="small">Local · cashly schema</text>
+  <rect x="1158" y="310" width="334" height="1" fill="#e7eee8"/>
+  <text x="1158" y="344" class="feature">Users · transactions</text>
+  <text x="1158" y="376" class="feature">Budgets · savings goals</text>
+  <text x="1158" y="414" class="body">Exact decimal money values</text>
+  <rect x="1158" y="433" width="334" height="38" rx="10" fill="#eff5ef"/><text x="1174" y="457" class="small">Every record belongs to its user</text>
+
+  <!-- arrows and labels -->
+  <path d="M470 321H598" stroke="#477666" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="475" y="282" width="118" height="27" rx="13" fill="#f7f8f3"/><text x="488" y="300" class="step">① HTTPS / JSON</text>
+  <path d="M605 369H477" stroke="#8cab9c" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="478" y="378" width="116" height="27" rx="13" fill="#f7f8f3"/><text x="489" y="396" class="step">② JSON response</text>
+  <path d="M995 321H1123" stroke="#477666" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="1004" y="282" width="110" height="27" rx="13" fill="#f7f8f3"/><text x="1014" y="300" class="step">③ SQL query</text>
+  <path d="M1130 369H1002" stroke="#8cab9c" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="1004" y="378" width="110" height="27" rx="13" fill="#f7f8f3"/><text x="1016" y="396" class="step">④ User data</text>
+
+  <!-- intelligence flow -->
+  <text x="80" y="550" class="section">FINANCIAL INTELLIGENCE · OPTIONAL ANALYSIS FLOW</text>
+  <g filter="url(#shadow)"><rect x="80" y="579" width="1440" height="232" rx="22" fill="#fff"/></g>
+  <rect x="108" y="608" width="330" height="173" rx="17" fill="#f2f6ef"/>
+  <text x="132" y="642" class="cardTitle">User opens Insights</text>
+  <text x="132" y="675" class="body">Selects a period: 1–120 months</text>
+  <text x="132" y="704" class="body">or all recorded history</text>
+  <text x="132" y="748" class="small">Browser sends authenticated /insights request</text>
+  <path d="M438 693H493" stroke="#477666" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="440" y="672" class="step">⑤ scoped records</text>
+  <rect x="505" y="608" width="375" height="173" rx="17" fill="url(#green)"/>
+  <text x="530" y="642" class="cardTitle white">Local intelligence service</text>
+  <text x="530" y="670" class="small light">FastAPI · localhost:8001 · /analyse</text>
+  <text x="530" y="705" class="body light">API sends only the signed-in user's selected</text>
+  <text x="530" y="729" class="body light">transactions and budget totals over localhost.</text>
+  <text x="530" y="758" class="small light">No direct browser-to-ML or database connection</text>
+  <path d="M880 693H930" stroke="#477666" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="884" y="672" class="step">⑥ analysis</text>
+  <text x="954" y="632" class="section">INSIGHT FEATURES</text>
+  <g>
+    <rect x="954" y="650" width="244" height="52" rx="12" fill="#f4f7f2"/><circle cx="977" cy="676" r="12" fill="#dce9cf"/><text x="973" y="681" font-size="13" font-weight="700" fill="#326353">1</text><text x="998" y="673" class="feature">Expense forecast</text><text x="998" y="691" class="featureDesc">Next month + annual estimate</text>
+    <rect x="1210" y="650" width="280" height="52" rx="12" fill="#f4f7f2"/><circle cx="1233" cy="676" r="12" fill="#dce9cf"/><text x="1229" y="681" font-size="13" font-weight="700" fill="#326353">2</text><text x="1254" y="673" class="feature">Category suggestions</text><text x="1254" y="691" class="featureDesc">Description-based review hints</text>
+    <rect x="954" y="715" width="244" height="52" rx="12" fill="#f4f7f2"/><circle cx="977" cy="741" r="12" fill="#dce9cf"/><text x="973" y="746" font-size="13" font-weight="700" fill="#326353">3</text><text x="998" y="738" class="feature">Unusual spending</text><text x="998" y="756" class="featureDesc">Flags against past category spend</text>
+    <rect x="1210" y="715" width="135" height="52" rx="12" fill="#f4f7f2"/><circle cx="1233" cy="741" r="12" fill="#dce9cf"/><text x="1229" y="746" font-size="13" font-weight="700" fill="#326353">4</text><text x="1254" y="738" class="feature">Savings</text><text x="1254" y="756" class="featureDesc">Monthly target</text>
+    <rect x="1357" y="715" width="133" height="52" rx="12" fill="#f4f7f2"/><circle cx="1380" cy="741" r="12" fill="#dce9cf"/><text x="1376" y="746" font-size="13" font-weight="700" fill="#326353">5</text><text x="1401" y="738" class="feature">Health</text><text x="1401" y="756" class="featureDesc">Cash-flow score</text>
+  </g>
+
+  <!-- security band -->
+  <rect x="80" y="846" width="1440" height="166" rx="22" fill="#173e34"/>
+  <text x="110" y="883" class="section light">SECURITY CONTROLS THROUGH THE FLOW</text>
+  <g>
+    <circle cx="125" cy="928" r="15" fill="#b6d587"/><text x="120" y="934" font-size="16" font-weight="800" fill="#173e34">✓</text><text x="151" y="924" class="feature white">Password safety</text><text x="151" y="948" class="small light">Passwords hashed before storage</text>
+    <circle cx="475" cy="928" r="15" fill="#b6d587"/><text x="470" y="934" font-size="16" font-weight="800" fill="#173e34">✓</text><text x="501" y="924" class="feature white">Signed sessions</text><text x="501" y="948" class="small light">12-hour JWT; checked on protected routes</text>
+    <circle cx="855" cy="928" r="15" fill="#b6d587"/><text x="850" y="934" font-size="16" font-weight="800" fill="#173e34">✓</text><text x="881" y="924" class="feature white">User isolation</text><text x="881" y="948" class="small light">Database reads and writes filtered by user_id</text>
+    <circle cx="1210" cy="928" r="15" fill="#b6d587"/><text x="1205" y="934" font-size="16" font-weight="800" fill="#173e34">✓</text><text x="1236" y="924" class="feature white">Secrets stay local</text><text x="1236" y="948" class="small light">DB credentials and JWT secret in .env</text>
+  </g>
+  <text x="110" y="985" class="small light">Flow summary: sign in → authenticated API request → user-scoped MySQL operation → optional local analysis → insights returned to the same user.</text>
+</svg>
